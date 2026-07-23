@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HeroForge.API/HeroForge.API.csproj" />
+    <Project Path="src/HeroForge.Application/HeroForge.Application.csproj" />
+    <Project Path="src/HeroForge.Data/HeroForge.Data.csproj" />
+    <Project Path="src/HeroForge.Domain/HeroForge.Domain.csproj" />
+  </Folder>
+</Solution>
