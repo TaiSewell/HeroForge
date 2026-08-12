@@ -10,15 +10,20 @@ public class Character
     private CharacterStats _stats;
     private readonly CharacterClass _class;
 
-    public Character(CharacterInfo info, CharacterClass characterClass, CharacterStats stats)
+    public Character(Guid id, CharacterInfo info, CharacterClass characterClass, CharacterStats stats)
     {
         ValidateName(info.Name);
         ValidateStats(stats);
 
-        Id = Guid.NewGuid();
+        Id = id;
         _info = info;
         _class = characterClass;
         _stats = stats;
+    }
+
+    public Character(CharacterInfo info, CharacterClass characterClass, CharacterStats stats)
+        : this(Guid.NewGuid(), info, characterClass, stats)
+    {
     }
 
     public Guid GetId() => Id;

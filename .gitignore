@@ -22,5 +22,10 @@ obj/
 # macOS
 .DS_Store
 
+# SQLite
+*.db
+*.db-shm
+*.db-wal
+
 # Claude
 .claude/memory
