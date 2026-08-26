@@ -3,6 +3,7 @@ using HeroForge.API.ViewModels;
 using HeroForge.Application.Characters;
 using HeroForge.Domain.Characters;
 using HeroForge.Domain.Exceptions;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HeroForge.API.Controllers;
@@ -11,37 +12,39 @@ namespace HeroForge.API.Controllers;
 [Route("api/characters")]
 public class CharactersController : ControllerBase
 {
+    private readonly IMediator _mediator;
     private readonly ICharacterRepository _characterRepository;
 
-    public CharactersController(ICharacterRepository characterRepository)
+    public CharactersController(IMediator mediator, ICharacterRepository characterRepository)
     {
+        _mediator = mediator;
         _characterRepository = characterRepository;
     }
 
     [HttpPost]
-    public async Task<ActionResult<CharacterViewModel>> Create(CreateCharacterRequest request)
+    public async Task<ActionResult<CharacterViewModel>> Create(CreateCharacterRequest request, CancellationToken cancellationToken)
     {
+        var command = new CreateCharacterCommand(
+            request.Name,
+            request.Race,
+            request.Class,
+            request.Health,
+            request.Mana,
+            request.Damage,
+            request.Defense,
+            request.Speed,
+            request.Level,
+            request.Experience);
+
         Character character;
         try
         {
-            character = new Character(
-                new CharacterInfo(request.Name, request.Race),
-                request.Class,
-                new CharacterStats(
-                    request.Health,
-                    request.Mana,
-                    request.Damage,
-                    request.Defense,
-                    request.Speed,
-                    request.Level,
-                    request.Experience));
+            character = await _mediator.Send(command, cancellationToken);
         }
         catch (DomainException ex)
         {
             return BadRequest(ex.Message);
         }
-
-        await _characterRepository.AddAsync(character);
 
         var viewModel = CharacterViewModel.FromDomain(character);
         return CreatedAtAction(nameof(GetById), new { id = viewModel.Id }, viewModel);

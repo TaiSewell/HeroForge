@@ -1,3 +1,4 @@
+using HeroForge.Application.Behaviors;
 using HeroForge.Application.Characters;
 using HeroForge.Data;
 using HeroForge.Data.Repositories;
@@ -14,6 +15,12 @@ builder.Services.AddDbContext<HeroForgeDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("HeroForgeDb")));
 
 builder.Services.AddScoped<ICharacterRepository, CharacterRepository>();
+
+builder.Services.AddMediatR(cfg =>
+{
+    cfg.RegisterServicesFromAssembly(typeof(CreateCharacterCommand).Assembly);
+    cfg.AddOpenBehavior(typeof(LoggingBehavior<,>));
+});
 
 var app = builder.Build();
 
