@@ -13,12 +13,10 @@ namespace HeroForge.API.Controllers;
 public class CharactersController : ControllerBase
 {
     private readonly IMediator _mediator;
-    private readonly ICharacterRepository _characterRepository;
 
-    public CharactersController(IMediator mediator, ICharacterRepository characterRepository)
+    public CharactersController(IMediator mediator)
     {
         _mediator = mediator;
-        _characterRepository = characterRepository;
     }
 
     [HttpPost]
@@ -51,12 +49,13 @@ public class CharactersController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    public async Task<ActionResult<CharacterViewModel>> GetById(Guid id)
+    public async Task<ActionResult<CharacterViewModel>> GetById(Guid id, CancellationToken cancellationToken)
     {
-        var character = await _characterRepository.GetByIdAsync(id);
-        if (character is null)
+        var results = await _mediator.Send(new ListCharactersQuery(Id: id), cancellationToken);
+        var result = results.FirstOrDefault();
+        if (result is null)
             return NotFound();
 
-        return Ok(CharacterViewModel.FromDomain(character));
+        return Ok(CharacterViewModel.FromReadModel(result));
     }
 }
