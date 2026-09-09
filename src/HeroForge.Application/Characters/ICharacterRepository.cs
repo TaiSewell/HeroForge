@@ -4,7 +4,7 @@ namespace HeroForge.Application.Characters;
 
 public interface ICharacterRepository
 {
-    Task<Character?> GetByIdAsync(Guid id);
-
     Task AddAsync(Character character);
+
+    Task<bool> ExistsByNameAsync(string name, CancellationToken cancellationToken);
 }

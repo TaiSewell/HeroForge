@@ -1,4 +1,5 @@
 using HeroForge.Domain.Characters;
+using HeroForge.Domain.Exceptions;
 using MediatR;
 
 namespace HeroForge.Application.Characters;
@@ -14,6 +15,9 @@ public class CreateCharacterCommandHandler : IRequestHandler<CreateCharacterComm
 
     public async Task<Character> Handle(CreateCharacterCommand command, CancellationToken cancellationToken)
     {
+        if (await _characterRepository.ExistsByNameAsync(command.Name, cancellationToken))
+            throw new DomainException($"A character named '{command.Name}' already exists.");
+
         var character = new Character(
             new CharacterInfo(command.Name, command.Race),
             command.Class,

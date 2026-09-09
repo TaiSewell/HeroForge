@@ -1,3 +1,5 @@
+using HeroForge.Domain.Characters.Events;
+using HeroForge.Domain.Common;
 using HeroForge.Domain.Exceptions;
 
 namespace HeroForge.Domain.Characters;
@@ -9,6 +11,9 @@ public class Character
     private CharacterInfo _info;
     private CharacterStats _stats;
     private readonly CharacterClass _class;
+    private readonly List<IDomainEvent> _domainEvents = new();
+
+    public IReadOnlyList<IDomainEvent> DomainEvents => _domainEvents.AsReadOnly();
 
     public Character(Guid id, CharacterInfo info, CharacterClass characterClass, CharacterStats stats)
     {
@@ -19,12 +24,16 @@ public class Character
         _info = info;
         _class = characterClass;
         _stats = stats;
+
+        _domainEvents.Add(new CharacterCreatedEvent(Id, info.Name, info.Race, characterClass));
     }
 
     public Character(CharacterInfo info, CharacterClass characterClass, CharacterStats stats)
         : this(Guid.NewGuid(), info, characterClass, stats)
     {
     }
+
+    public void ClearDomainEvents() => _domainEvents.Clear();
 
     public Guid GetId() => Id;
 
@@ -108,6 +117,7 @@ public class Character
 
         if (name.Length > 50)
             throw new DomainException("Name cannot exceed 50 characters.");
+
     }
 
     private static void ValidateStats(CharacterStats stats)

@@ -1,0 +1,37 @@
+Using launch settings from C:\Users\Tai\Dev\HeroForge\HeroForge\src\HeroForge.API\Properties\launchSettings.json...
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5282
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\Tai\Dev\HeroForge\HeroForge\src\HeroForge.API
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+warn: LuckyPennySoftware.MediatR.License[0]
+      You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+info: HeroForge.Application.Behaviors.LoggingBehavior[0]
+      Handling CreateCharacterCommand
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@name='?' (Size = 14)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Characters" AS "c"
+          WHERE "c"."Name" = @name)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Int32), @p7='?' (DbType = Int32), @p8='?' (Size = 14), @p9='?' (DbType = Int32), @p10='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Characters" ("Id", "Class", "Damage", "Defense", "Experience", "Health", "Level", "Mana", "Name", "Race", "Speed")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10);
+info: HeroForge.Application.Characters.Events.CharacterCreatedEventHandler[0]
+      Character 33724d96-5bba-4027-9767-2126531758bc (Duplicate Test) was created as a Elf Mage.
+info: HeroForge.Application.Behaviors.LoggingBehavior[0]
+      Handled CreateCharacterCommand
+info: HeroForge.Application.Behaviors.LoggingBehavior[0]
+      Handling CreateCharacterCommand
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@name='?' (Size = 14)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Characters" AS "c"
+          WHERE "c"."Name" = @name)

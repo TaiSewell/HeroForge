@@ -14,15 +14,14 @@ public class CharacterRepository : ICharacterRepository
         _context = context;
     }
 
-    public async Task<Character?> GetByIdAsync(Guid id)
-    {
-        var entity = await _context.Characters.FindAsync(id);
-        return entity?.ToDomain();
-    }
-
-    public async Task AddAsync(Character character)
+    public Task AddAsync(Character character)
     {
         _context.Characters.Add(CharacterEntity.FromDomain(character));
-        await _context.SaveChangesAsync();
+        _context.AddDomainEvents(character.DomainEvents);
+        character.ClearDomainEvents();
+        return Task.CompletedTask;
     }
+
+    public Task<bool> ExistsByNameAsync(string name, CancellationToken cancellationToken) =>
+        _context.Characters.AnyAsync(e => e.Name == name, cancellationToken);
 }

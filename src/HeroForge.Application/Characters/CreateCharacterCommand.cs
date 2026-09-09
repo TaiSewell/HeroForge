@@ -1,5 +1,5 @@
+using HeroForge.Application.Common;
 using HeroForge.Domain.Characters;
-using MediatR;
 
 namespace HeroForge.Application.Characters;
 
@@ -13,4 +13,4 @@ public record CreateCharacterCommand(
     int Defense,
     int Speed,
     int Level,
-    int Experience) : IRequest<Character>;
+    int Experience) : ICommand<Character>;

@@ -1,0 +1,7 @@
+using MediatR;
+
+namespace HeroForge.Application.Common;
+
+public interface ICommand<out TResponse> : IRequest<TResponse>
+{
+}
