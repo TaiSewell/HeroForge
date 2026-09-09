@@ -1,5 +1,6 @@
 using HeroForge.Application.Behaviors;
 using HeroForge.Application.Characters;
+using HeroForge.Application.Common;
 using HeroForge.Data;
 using HeroForge.Data.Queries;
 using HeroForge.Data.Repositories;
@@ -17,11 +18,13 @@ builder.Services.AddDbContext<HeroForgeDbContext>(options =>
 
 builder.Services.AddScoped<ICharacterRepository, CharacterRepository>();
 builder.Services.AddScoped<ICharacterQueries, CharacterQueries>();
+builder.Services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<HeroForgeDbContext>());
 
 builder.Services.AddMediatR(cfg =>
 {
     cfg.RegisterServicesFromAssembly(typeof(CreateCharacterCommand).Assembly);
     cfg.AddOpenBehavior(typeof(LoggingBehavior<,>));
+    cfg.AddOpenBehavior(typeof(UnitOfWorkBehavior<,>));
 });
 
 var app = builder.Build();
